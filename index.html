@@ -4,33 +4,11 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>造影剤の説明・チューブ接続 音声ガイド</title>
-<style>
-body{font-family:system-ui,-apple-system,"Hiragino Sans",sans-serif;margin:18px;line-height:1.45;}
-h1{font-size:26px;margin:0 0 8px 0;}
-.note{font-size:12px;color:#666;margin:0 0 16px 0;}
-.panel{border:1px solid #e6e6e6;border-radius:14px;padding:14px;max-width:980px;}
-.row{display:flex;gap:10px;align-items:center;flex-wrap:wrap;}
-.tag{font-size:12px;color:#666;background:#f5f5f5;border:1px solid #e6e6e6;border-radius:999px;padding:4px 10px;}
-select{font-size:16px;padding:10px 12px;min-width:320px;flex:1;border-radius:10px;border:1px solid #dcdcdc;}
-.navbtn{font-size:16px;padding:10px 14px;border:1px solid #dcdcdc;background:#fff;border-radius:10px;min-width:70px;}
-.navbtn:disabled{opacity:.35;}
-.label{font-size:12px;color:#666;margin-top:14px;}
-.jp{font-size:22px;font-weight:800;margin:6px 0 14px 0;}
-.en{font-size:18px;margin:6px 0 0 0;}
-.controls{display:flex;gap:10px;flex-wrap:wrap;margin:10px 0 8px 0;}
-.btn{font-size:16px;padding:10px 14px;border:1px solid #dcdcdc;background:#fff;border-radius:12px;min-width:150px;}
-.status{font-size:12px;color:#666;margin:6px 0 6px 0;}
-audio{width:100%;margin-top:6px;}
-</style>
 </head>
 <body>
 <h1>造影剤の説明・チューブ接続 音声ガイド</h1>
-<p class="note">※ GitHub Pages のURLで開いてください（Android / iPhone 対応）。</p>
 
-<div class="panel">
-  <div class="row">
-    <span class="tag">ステップ選択</span>
-    <select id="stepSelect"><option value="01">01. これから造影剤の説明をします。</option>
+<select id="stepSelect"><option value="01">01. これから造影剤の説明をします。</option>
 <option value="02">02. この検査では造影剤を使用します。</option>
 <option value="03">03. 造影剤は血管の中に入れるお薬です。</option>
 <option value="04">04. 腕の点滴から注入します。</option>
@@ -39,60 +17,24 @@ audio{width:100%;margin-top:6px;}
 <option value="07">07. 次にチューブを接続します。</option>
 <option value="08">08. 動かないように腕を楽にしてください。</option>
 <option value="09">09. 準備ができたら検査を始めます。</option></select>
-    <button class="navbtn" id="prevBtn">← 前</button>
-    <button class="navbtn" id="nextBtn">次 →</button>
-  </div>
-
-  <div class="label">日本語（内容）</div>
-  <div class="jp" id="jpText"></div>
-
-  <div class="label">English (Script)</div>
-  <div class="en" id="enText"></div>
-
-  <div class="controls">
-    <button class="btn" id="playBtn">▶ 再生 / Play</button>
-    <button class="btn" id="pauseBtn">⏸ 一時停止</button>
-    <button class="btn" id="replayBtn">↻ もう一度</button>
-  </div>
-
-  <div class="status" id="status">待機中 / Ready</div>
-  <audio id="player" controls playsinline></audio>
-</div>
+<div id="jp"></div>
+<div id="en"></div>
+<audio id="player" controls playsinline></audio>
 
 <script>
-const STEPS=[{"id": "01", "jp": "これから造影剤の説明をします。", "en": "∩╝ÜI'll walk you through the contrast dye now.", "audio": "audio/step_01.m4a"}, {"id": "02", "jp": "この検査では造影剤を使用します。", "en": "∩╝ÜWhen the contrast dye is injected into your vein, you might feel warm sensation throughout your body due to the pressure in your blood vessels.", "audio": "audio/step_02.m4a"}, {"id": "03", "jp": "造影剤は血管の中に入れるお薬です。", "en": "∩╝ÜEveryone feels the same way, and it will go away soon, so please don't worry.", "audio": "audio/step_03.m4a"}, {"id": "04", "jp": "腕の点滴から注入します。", "en": "∩╝ÜAfter the contrast dye is injected, you may feel as if you've wet yourself, but it's just a sensation. Nothing actually happened.", "audio": "audio/step_04.m4a"}, {"id": "05", "jp": "注入すると体が少し熱く感じることがあります。", "en": "∩╝ÜHave you ever had any side effects with contrast dye before?", "audio": "audio/step_05.m4a"}, {"id": "06", "jp": "これは一時的なものなので心配いりません。", "en": "∩╝ÜWe're going to change the tube for the contrast dye injection.", "audio": "audio/step_06.m4a"}, {"id": "07", "jp": "次にチューブを接続します。", "en": "∩╝ÜHave you ever had any skin reactions or allergies to alcohol wipes?", "audio": "audio/step_07.m4a"}, {"id": "08", "jp": "動かないように腕を楽にしてください。", "en": "∩╝ÜYou might feel a little pain while we're changing it, because the needle might move slightly.", "audio": "audio/step_08.m4a"}, {"id": "09", "jp": "準備ができたら検査を始めます。", "en": "∩╝ÜI'll flush a little bit of water to check the IV line. Please tell us if it hurts.", "audio": "audio/step_09.m4a"}];
+const STEPS=[{"id": "01", "jp": "これから造影剤の説明をします。", "en": "I'll walk you through the contrast dye now.", "audio": "audio/step_01.m4a"}, {"id": "02", "jp": "この検査では造影剤を使用します。", "en": "When the contrast dye is injected into your vein, you might feel warm sensation throughout your body due to the pressure in your blood vessels.", "audio": "audio/step_02.m4a"}, {"id": "03", "jp": "造影剤は血管の中に入れるお薬です。", "en": "Everyone feels the same way, and it will go away soon, so please donΓÇÖt worry.", "audio": "audio/step_03.m4a"}, {"id": "04", "jp": "腕の点滴から注入します。", "en": "After the contrast dye is injected, you may feel as if youΓÇÖve wet yourself, but itΓÇÖs just a sensation. Nothing actually happened.", "audio": "audio/step_04.m4a"}, {"id": "05", "jp": "注入すると体が少し熱く感じることがあります。", "en": "Have you ever had any side effects with contrast dye before?", "audio": "audio/step_05.m4a"}, {"id": "06", "jp": "これは一時的なものなので心配いりません。", "en": "WeΓÇÖre going to change the tube for the contrast dye injection.", "audio": "audio/step_06.m4a"}, {"id": "07", "jp": "次にチューブを接続します。", "en": "Have you ever had any skin reactions or allergies to alcohol wipes?", "audio": "audio/step_07.m4a"}, {"id": "08", "jp": "動かないように腕を楽にしてください。", "en": "You might feel a little pain while weΓÇÖre changing it, because the needle might move slightly.", "audio": "audio/step_08.m4a"}, {"id": "09", "jp": "準備ができたら検査を始めます。", "en": "IΓÇÖll flush a little bit of water to check the IV line. Please tell us if it hurts.", "audio": "audio/step_09.m4a"}];
 const sel=document.getElementById('stepSelect');
-const jpEl=document.getElementById('jpText');
-const enEl=document.getElementById('enText');
-const player=document.getElementById('player');
-const statusEl=document.getElementById('status');
-const prevBtn=document.getElementById('prevBtn');
-const nextBtn=document.getElementById('nextBtn');
+const jp=document.getElementById('jp');
+const en=document.getElementById('en');
+const p=document.getElementById('player');
 
-function idx(){return STEPS.findIndex(s=>s.id===sel.value);}
 function load(i){
-  if(i<0)i=0;if(i>=STEPS.length)i=STEPS.length-1;
-  const s=STEPS[i];
-  sel.value=s.id;
-  jpEl.textContent=s.jp||"";
-  enEl.textContent=s.en||"";
-  player.src=s.audio;
-  player.currentTime=0;
-  prevBtn.disabled=(i===0);
-  nextBtn.disabled=(i===STEPS.length-1);
-  statusEl.textContent="待機中 / Ready";
+ const s=STEPS[i];
+ jp.textContent=s.jp;
+ en.textContent=s.en;
+ p.src=s.audio;
 }
-
-sel.onchange=()=>load(idx());
-prevBtn.onclick=()=>load(idx()-1);
-nextBtn.onclick=()=>load(idx()+1);
-document.getElementById('playBtn').onclick=()=>player.play();
-document.getElementById('pauseBtn').onclick=()=>player.pause();
-document.getElementById('replayBtn').onclick=()=>{player.currentTime=0;player.play();};
-player.onplay=()=>statusEl.textContent="再生中 / Playing";
-player.onpause=()=>statusEl.textContent="一時停止 / Paused";
-player.onended=()=>statusEl.textContent="待機中 / Ready";
-
+sel.onchange=()=>load(sel.selectedIndex);
 load(0);
 </script>
 </body>
